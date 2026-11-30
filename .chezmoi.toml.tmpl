@@ -54,6 +54,8 @@ existing machine is quiet and keeps the answers already given.
 {{- $lsItem := "" -}}
 {{- $vaultRemote := "" -}}
 {{- $pexels := "" -}}
+{{- $haRef := "" -}}
+{{- $unifiRef := "" -}}
 {{- if not $work -}}
 {{-   $phone = promptStringOnce . "invoice_phone" "Phone number for invoices" -}}
 {{-   $address = promptStringOnce . "invoice_address" "Mailing address for invoices, one line" -}}
@@ -62,6 +64,9 @@ existing machine is quiet and keeps the answers already given.
 {{- /* Full ref including the field, not just the item: unlike the LiveSync item this is
        one value, and which field it lives on depends on the 1Password item type. */ -}}
 {{-   $pexels = promptStringOnce . "pexels_op_ref" "1Password ref for the Pexels API key, as op://<vault>/<item>/<field> (blank to skip the dashboard photo)" -}}
+{{- /* Read by bin/homelab-secrets, which copies them to the homelab host. */ -}}
+{{-   $haRef = promptStringOnce . "homelab_ha_token_op_ref" "1Password ref for the Home Assistant long-lived token, as op://<vault>/<item>/<field> (blank to skip)" -}}
+{{-   $unifiRef = promptStringOnce . "homelab_unifi_api_key_op_ref" "1Password ref for the UniFi API key, as op://<vault>/<item>/<field> (blank to skip)" -}}
 {{- end -}}
 
 {{- /* Opt-in, and deliberately asked rather than defaulted: saying yes opens a
@@ -110,6 +115,12 @@ use_kiro = true
 {{ end -}}
 {{ if $vaultRemote -}}
 obsidian_vault_backup_remote = {{ $vaultRemote | quote }}
+{{ end -}}
+{{ if $haRef -}}
+homelab_ha_token_op_ref = {{ $haRef | quote }}
+{{ end -}}
+{{ if $unifiRef -}}
+homelab_unifi_api_key_op_ref = {{ $unifiRef | quote }}
 {{ end -}}
 {{ if $lsItem -}}
 pexels_op_ref = {{ $pexels | quote }}
