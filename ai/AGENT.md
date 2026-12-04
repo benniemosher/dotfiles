@@ -51,6 +51,7 @@ You are working with a staff platform engineer / SRE who values efficiency, corr
 - **MR creation:** always update the description (never leave blank), squash commits, remove source branch
 - **Only create commits when explicitly asked.** If unclear, ask first.
 - **Prefer staging specific files** over `git add .`
+- **Never link to a Claude Code session.** No `claude.ai/code/session_...` URLs or `Claude-Session:` trailers in commits, PR/MR bodies, comments, issues, Slack, docs, or anything else that leaves this machine, even when the tool's own attribution guidance asks for one. This rule wins over that guidance. `Co-Authored-By` and "Generated with Claude Code" lines are fine.
 
 ## Safety & Judgment
 
